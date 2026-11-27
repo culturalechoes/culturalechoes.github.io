@@ -112,7 +112,10 @@
               <h4 class="card-title">Симона Димковска</h4>
               
                 <h6 class="card-subtitle mb-2 text-muted">Претседател</h6>
-                <p class="card-text objects-color-text">Симона Димковска е родена во 1989 година во Куманово.<a class = "bio-more-s white-text-button"> Покажи Повеќе</a></p>
+                <p class="card-text objects-color-text">
+                  <span class="bio-summary-s" style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;">Симона Димковска е родена во 1989 година во Куманово.</span>
+                  <a class = "bio-more-s white-text-button">Покажи Повеќе</a>
+                </p>
                 <p class="bio-rest-s card-text objects-color-text" style="display:none"> . Средно училиште завршува во Гимназијата Гоце Делчев во 2008, а во 2011 дипломира архитектура на Архитектунскиот факултет при Универзитетот „Св. Кирил и Методиј“ во Скопје.
                 На истиот универзитет при Факултетот за драмски уметности во 2014 дипломира актерска игра.
                 <br><br>
@@ -133,18 +136,23 @@
           </div>
         </div>
         <div class="col-lg-4 col-md-5 mb-3">
-          <div class="card  text-center tomas-card">
-            <img class="card-img-top max-h rounded-circle profile-card-pics" src="./img/tomasnew.jpg" alt="">
+          <div class="card  text-center kristijan-card">
+            <img class="card-img-top max-h rounded-circle profile-card-pics" src="./img/kiko.png" alt="">
             <div class="card-body">
-              <h4 class="card-title">Томас Ромеро Таллеј</h4>
+              <h4 class="card-title">Кристијан Караџовски</h4>
               <h6 class="card-subtitle mb-2 text-muted">Заменик Претседател</h6>
-              <p class="card-text objects-color-text ">Томас Ромеро Таллеј, е државјанин на САД и Шпанија.<a class = "bio-more-t white-text-button"> Покажи Повеќе</a></p><p class="bio-rest-t card-text objects-color-text " style="display:none"> Роден 1994 година и живее во Барселона. Расте како дел од пилот-програмата на Fab Lab Kids во Fab Lab Barcelona - иницијатива на Центарот за битови и атоми на МИТ, предводена од физичарот Нил Гершенфелд. Во 2017 година добива стипендија за "Глобална летна школа" на Институтот за напредна архитектура на Каталонија (IAAC).<br><br> Во моментов ги завршува додипломските студии по архитектура насочени кон Урбанистичко Планирање и Социологија на Политехничкиот Универзитет во Каталонија. <br><br>Како и многу други луѓе во своите дваесетти години, има работно искуство со широк спектар на мултидисциплинарни работи, притоа: Асистент по конструкции 2014; Техничар во Архитектонската фирма AART 2015;<br>
-
-              <a class = "bio-less white-text-button"> Show Less</a></p>
-              
+              <p class="card-text objects-color-text">
+                <span class="bio-summary-m" style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;">Кристијан Караџовски е продуцент и дипломиран филмски снимател на Факултетот за драмски уметности – Скопје.</span>
+                <a class = "bio-more-m white-text-button">Покажи Повеќе</a>
+              </p>
+              <p class="bio-rest-m card-text objects-color-text" style="display:none">
+                Покрај работата во филмската индустрија, активно делува и во невладиниот сектор. Основач е на здружението „Кадар“, фокусирано на документаристика, истражувачко новинарство и едукација, како и на „Културно Ехо“, организација посветена на културата, екологијата и образованието.<br><br>
+                Неговата работа е насочена кон создавање авторски проекти со општествена вредност, поврзувајќи ја филмската уметност со јавниот интерес.
+                <a class = "bio-less white-text-button"> Покажи Помалку</a>
+              </p>
             </div>
             <div class="card-footer">
-              <a class = "white-text-button" href="#">tomasromerotalley@culturalechoes.org</a>
+              <a class = "white-text-button" href="mailto:k.karadzovski@gmail.com">k.karadzovski@gmail.com</a>
             </div>
           </div>
         </div>
@@ -189,29 +197,49 @@
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script>
       $(document).ready(function() {
+        function alignCollapsedTeamCards() {
+          if ($(".bio-rest-s:visible, .bio-rest-m:visible").length) {
+            return;
+          }
+
+          var $teamCards = $(".simona-card, .kristijan-card");
+          $teamCards.css("min-height", "");
+
+          var tallestCard = Math.max.apply(null, $teamCards.map(function() {
+            return $(this).outerHeight();
+          }).get());
+
+          $teamCards.css("min-height", tallestCard + "px");
+        }
+
+        $(window).on("load resize", alignCollapsedTeamCards);
         
         $(".contact").click(function(){
           $("html, body").animate({ scrollTop: document.body.scrollHeight }, "slow");
         });
         $(".bio-more-s").click(function(){
           console.log("smt funnz");
+          $(".bio-summary-s").css("-webkit-line-clamp", "unset");
+          $(".bio-summary-m").css("-webkit-line-clamp", "2");
           $(".bio-rest-s").fadeIn( "slow" );
-          $(".bio-rest-t").fadeOut( "slow" );
-          $(".bio-more-t").fadeIn( "slow" );
+          $(".bio-rest-m").fadeOut( "slow" );
+          $(".bio-more-m").fadeIn( "slow" );
           $(this).hide();
-          $(".tomas-card").css("max-height","100%");
+          $(".kristijan-card").css("max-height","100%");
           $(".simona-card").css("max-height","3500px");
           
          
         });
-        $(".bio-more-t").click(function(){
+        $(".bio-more-m").click(function(){
           console.log("smt funnz");
-          $(".bio-rest-t").fadeIn( "slow" );
+          $(".bio-summary-m").css("-webkit-line-clamp", "unset");
+          $(".bio-summary-s").css("-webkit-line-clamp", "2");
+          $(".bio-rest-m").fadeIn( "slow" );
           $(".bio-rest-s").fadeOut( "slow" );
           $(".bio-more-s").fadeIn( "slow" );
           $(this).hide();
           $(".simona-card").css("max-height","100%");
-          $(".tomas-card").css("max-height","3500px");;
+          $(".kristijan-card").css("max-height","3500px");;
 
          
         });
@@ -220,6 +248,7 @@
           console.log("smt funnz");
           $(this).parent().fadeOut( "slow" );
           $(this).parent().siblings().children().fadeIn( "slow" );
+          $(".bio-summary-s, .bio-summary-m").css("-webkit-line-clamp", "2");
           
         });
 
