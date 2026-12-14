@@ -21,7 +21,7 @@
 
   </head>
 
-  <body style="padding-top:0px;">
+  <body class="object-map-page" style="padding-top:0px;">
     <!-- Page Content -->
       <!-- Content Row -->
       <div class="row">
@@ -250,7 +250,7 @@
         // Check content
         if(props.content){
           var infoWindow = new google.maps.InfoWindow({
-            content:props.content
+            content:'<div class="map-object-popup">' + props.content + '</div>'
           });
 
           marker.addListener('click', function(){

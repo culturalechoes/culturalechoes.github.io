@@ -20,7 +20,7 @@
 
   </head>
 
-  <body>
+  <body class="object-map-page">
 
     <!-- Navigation -->
     <nav class="navbar fixed-top navbar-expand-sm navbar-dark bg-header fixed-top">
@@ -378,7 +378,7 @@
         // Check content
         if(props.content){
           var infoWindow = new google.maps.InfoWindow({
-            content:props.content
+            content:'<div class="map-object-popup">' + props.content + '</div>'
           });
 
           marker.addListener('click', function(){
