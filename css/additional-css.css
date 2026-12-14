@@ -171,6 +171,16 @@
 }
 
 /* Object map popups share one compact, responsive layout. */
+.object-map-page{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.object-map-page > footer{
+  margin-top: auto;
+}
+
 .object-map-page .gm-style-iw.gm-style-iw-c{
   padding: 0 !important;
 }
